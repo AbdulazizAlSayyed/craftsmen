@@ -1,459 +1,340 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Skills & Categories</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <style>
-      .bg-active {
-        background-color: #f0f2f4;
-        font-weight: 600;
-        border-left: 4px solid #2563eb;
-        /* blue-600 */
-      }
-    </style>
-  </head>
 
-  <body class="bg-white font-sans">
-    <div
-      class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden"
-      style="font-family: Inter, 'Noto Sans', sans-serif"
-    >
-      <div class="layout-container flex h-full grow flex-col">
-        <div class="gap-1 px-6 flex flex-1 justify-center py-5">
-          <div class="layout-content-container flex flex-col w-80">
-            <div
-              class="flex h-full min-h-[700px] flex-col justify-between bg-white p-4"
-            >
-              <div class="flex flex-col gap-4">
-                <div class="flex gap-3">
-                  <div
-                    class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
-                    style="
-                      background-image: url('https://cdn.usegalileo.ai/sdxl10/8df52227-0586-455a-ba76-fef9fda944ea.png');
-                    "
-                  ></div>
-                  <h1
-                    class="text-gray-800 text-base font-medium leading-normal"
-                  >
-                    Craftsmen Network
-                  </h1>
-                </div>
-                <div class="flex flex-col gap-2">
-                  <a
-                    href="/dashboardAdmin.html"
-                    class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group"
-                  >
-                    <div class="text-gray-800">
-                      <!-- Dashboard icon -->
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24px"
-                        height="24px"
-                        fill="currentColor"
-                        viewBox="0 0 256 256"
-                      >
-                        <path
-                          d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z"
-                        ></path>
-                      </svg>
-                    </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    .bg-active {
+      background-color: #f0f2f4;
+      font-weight: 600;
+      border-left: 4px solid #2563eb;
+    }
 
-                    <p class="text-sm font-medium text-gray-800">Dashboard</p>
-                  </a>
-                  <!--
-                  <a
-                    href="/ContentModeration.html"
-                    class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group"
-                  >
-                    <div class="text-gray-800">
-                      
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        width="24px"
-                        height="24px"
-                        viewBox="0 0 256 256"
-                      >
-                        <path
-                          d="M231.3,24.69a8,8,0,0,0-11.31,0l-64,64L146.34,82.34l9.36-9.37a8,8,0,0,0-11.32-11.31l-9.36,9.36L64,17.37A8,8,0,0,0,52.69,28.69L126.63,102.6l-93.6,93.6a8,8,0,0,0,11.31,11.31l93.6-93.6L227.31,40A8,8,0,0,0,231.3,24.69Z"
-                        />
-                      </svg>
-                    </div>
-                    <p class="text-sm font-medium text-gray-800">
-                      Content Moderation
-                    </p>
-                  </a>
-                -->
-                  <a
-                    href="/ManageUser.html"
-                    class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group"
-                  >
-                    <div class="text-gray-800">
-                      <!-- User icon -->
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        width="24px"
-                        height="24px"
-                        viewBox="0 0 256 256"
-                      >
-                        <path
-                          d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
-                        ></path>
-                      </svg>
-                    </div>
-                    <p class="text-sm font-medium text-gray-800">
-                      Manage Users
-                    </p>
-                  </a>
+    .icon-24 {
+      width: 22px;
+      height: 22px;
+    }
 
-                  <a
-                    href="/reportAdmin.html"
-                    class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group"
-                  >
-                    <div class="text-gray-800">
-                      <!-- Report icon -->
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        width="24px"
-                        height="24px"
-                        viewBox="0 0 256 256"
-                      >
-                        <path
-                          d="M224,48V168a8,8,0,0,1-2.76,6c-15.28,13.23-29.89,18-43.82,18-18.91,0-36.57-8.74-53-16.85C97.87,162,74.79,150.61,48,171.77V216a8,8,0,0,1-16,0V48a8,8,0,0,1,2.77-6h0c36-31.18,68.31-15.21,96.79-1.12C159,54.46,182.79,66.2,210.76,42A8,8,0,0,1,224,48Z"
-                        ></path>
-                      </svg>
-                    </div>
+    #admin-nav a.bg-active svg {
+      stroke-width: 2.2;
+    }
+  </style>
+</head>
 
-                    <p class="text-sm font-medium text-gray-800">Reports</p>
-                  </a>
-
-                  <a
-                    href="/skilladmin.html"
-                    class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group"
-                  >
-                    <div class="text-gray-800">
-                      <!-- Settings icon -->
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24px"
-                        height="24px"
-                        fill="currentColor"
-                        viewBox="0 0 256 256"
-                      >
-                        <path
-                          d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"
-                        ></path>
-                      </svg>
-                    </div>
-
-                    <p class="text-sm font-medium text-gray-800">
-                      Skills & Categories
-                    </p>
-                  </a>
-                </div>
+<body class="bg-white">
+  <div class="relative flex min-h-screen flex-col">
+    <div class="gap-1 px-6 flex flex-1 justify-center py-5">
+      <!-- Sidebar -->
+      <aside class="flex w-80 flex-col">
+        <div class="flex h-full min-h-[700px] flex-col justify-between bg-white p-4">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <div class="size-10 rounded-full bg-cover bg-center ring-1 ring-gray-200"
+                style="background-image:url('https://cdn.usegalileo.ai/sdxl10/8df52227-0586-455a-ba76-fef9fda944ea.png');">
               </div>
+              <h1 class="text-base font-medium text-gray-800">Craftsmen Network</h1>
             </div>
-          </div>
-
-          <div
-            class="layout-content-container flex flex-col max-w-[960px] flex-1"
-          >
-            <div class="flex flex-wrap justify-between gap-3 p-4">
-              <p
-                class="text-[#111517] tracking-light text-[32px] font-bold leading-tight min-w-72"
-              >
-                Reports
-              </p>
-            </div>
-            <div class="px-4 py-3">
-              <label class="flex flex-col min-w-40 h-12 w-full">
-                <div class="flex w-full flex-1 items-stretch rounded-xl h-full">
-                  <div
-                    class="text-[#647787] flex border-none bg-[#f0f2f4] items-center justify-center pl-4 rounded-l-xl border-r-0"
-                    data-icon="MagnifyingGlass"
-                    data-size="24px"
-                    data-weight="regular"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24px"
-                      height="24px"
-                      fill="currentColor"
-                      viewBox="0 0 256 256"
-                    >
-                      <path
-                        d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"
-                      ></path>
-                    </svg>
-                  </div>
-                  <input
-                    placeholder="Search by keyword or user ID"
-                    class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#111517] focus:outline-0 focus:ring-0 border-none bg-[#f0f2f4] focus:border-none h-full placeholder:text-[#647787] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
-                    value=""
-                  />
-                </div>
-              </label>
-            </div>
-            <div class="flex gap-3 p-3 flex-wrap pr-4">
-              <div class="flex gap-3 p-3 flex-wrap pr-4">
-                <div
-                  class="filter-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#f0f2f4] pl-4 pr-4"
-                >
-                  <p class="text-[#111517] text-sm font-medium leading-normal">
-                    All
-                  </p>
-                </div>
-                <div
-                  class="filter-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#f0f2f4] pl-4 pr-4"
-                >
-                  <p class="text-[#111517] text-sm font-medium leading-normal">
-                    Pending Review
-                  </p>
-                </div>
-                <div
-                  class="filter-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#f0f2f4] pl-4 pr-4"
-                >
-                  <p class="text-[#111517] text-sm font-medium leading-normal">
-                    In Progress
-                  </p>
-                </div>
-                <div
-                  class="filter-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#f0f2f4] pl-4 pr-4"
-                >
-                  <p class="text-[#111517] text-sm font-medium leading-normal">
-                    Resolved
-                  </p>
-                </div>
-                <div
-                  class="filter-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#f0f2f4] pl-4 pr-4"
-                >
-                  <p class="text-[#111517] text-sm font-medium leading-normal">
-                    Closed
-                  </p>
-                </div>
-                <div
-                  class="filter-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#f0f2f4] pl-4 pr-4"
-                >
-                  <p class="text-[#111517] text-sm font-medium leading-normal">
-                    Rejected
-                  </p>
-                </div>
-              </div>
-            </div>
-            <h2
-              class="text-[#111517] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5"
-            >
-              Reviewing
-            </h2>
-            <div class="px-4 py-3 @container">
-              <div
-                class="overflow-x-auto rounded-xl border border-[#dce1e5] bg-white"
-              >
-                <table class="min-w-full">
-                  <thead>
-                    <tr class="bg-white">
-                      <th
-                        class="table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-120 px-4 py-3 text-left text-[#111517] w-[400px] text-sm font-medium leading-normal"
-                      >
-                        Report ID
-                      </th>
-                      <th
-                        class="table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-240 px-4 py-3 text-left text-[#111517] w-[400px] text-sm font-medium leading-normal"
-                      >
-                        User ID
-                      </th>
-                      <th
-                        class="table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-360 px-4 py-3 text-left text-[#111517] w-60 text-sm font-medium leading-normal"
-                      >
-                        Report Category
-                      </th>
-                      <th
-                        class="table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-480 px-4 py-3 text-left text-[#111517] w-[400px] text-sm font-medium leading-normal"
-                      >
-                        Reported Date
-                      </th>
-                      <th
-                        class="table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-600 px-4 py-3 text-left text-[#111517] w-60 text-sm font-medium leading-normal"
-                      >
-                        Status
-                      </th>
-                      <th
-                        class="table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-720 px-4 py-3 text-left text-[#111517] w-60 text-[#647787] text-sm font-medium leading-normal"
-                      >
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-              <style>
-                @container (max-width:120px) {
-                  .table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-120 {
-                    display: none;
-                  }
-                }
-                @container (max-width:240px) {
-                  .table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-240 {
-                    display: none;
-                  }
-                }
-                @container (max-width:360px) {
-                  .table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-360 {
-                    display: none;
-                  }
-                }
-                @container (max-width:480px) {
-                  .table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-480 {
-                    display: none;
-                  }
-                }
-                @container (max-width:600px) {
-                  .table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-600 {
-                    display: none;
-                  }
-                }
-                @container (max-width:720px) {
-                  .table-b76c8cab-c309-4ba0-84ac-c1ae26733244-column-720 {
-                    display: none;
-                  }
-                }
-              </style>
-            </div>
-            <div class="flex items-center justify-center p-4">
-              <a href="#" class="flex size-10 items-center justify-center">
-                <div
-                  class="text-[#111517]"
-                  data-icon="CaretLeft"
-                  data-size="18px"
-                  data-weight="regular"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18px"
-                    height="18px"
-                    fill="currentColor"
-                    viewBox="0 0 256 256"
-                  >
+            <nav id="admin-nav" class="flex flex-col gap-2">
+              <a href="/dashboardAdmin.html"
+                class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group">
+                <div class="text-gray-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                    viewBox="0 0 256 256">
                     <path
-                      d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"
-                    ></path>
+                      d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z" />
                   </svg>
                 </div>
+                <p class="text-sm font-medium text-gray-800">Dashboard</p>
               </a>
-              <a
-                class="text-sm font-bold leading-normal tracking-[0.015em] flex size-10 items-center justify-center text-[#111517] rounded-full bg-[#f0f2f4]"
-                href="#"
-                >1</a
-              >
-              <a
-                class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-[#111517] rounded-full"
-                href="#"
-                >2</a
-              >
-              <a
-                class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-[#111517] rounded-full"
-                href="#"
-                >3</a
-              >
-              <a href="#" class="flex size-10 items-center justify-center">
-                <div
-                  class="text-[#111517]"
-                  data-icon="CaretRight"
-                  data-size="18px"
-                  data-weight="regular"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18px"
-                    height="18px"
-                    fill="currentColor"
-                    viewBox="0 0 256 256"
-                  >
-                    <path
-                      d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"
-                    ></path>
-                  </svg>
-                </div>
+              <a href="/ManageUser.html"
+                class="flex items-center gap-3 rounded-xl px-3 py-2 text-gray-800 hover:bg-gray-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                  viewBox="0 0 256 256">
+                  <path
+                    d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z" />
+                </svg>
+                <span class="text-sm font-medium">Manage Users</span>
               </a>
-            </div>
+              <a href="/reportAdmin.html"
+                class="flex items-center gap-3 rounded-xl px-3 py-2 text-gray-800 hover:bg-gray-100">
+                <!-- outline flag icon here -->
+                <svg class="icon-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V4s-1 1-4 1-5-2-8-2-4 1-4 1v18" />
+                </svg>
+                <span class="text-sm font-medium">Reports</span>
+              </a>
+              <a href="/skilladmin.html"
+                class="flex items-center gap-3 rounded-xl px-3 py-2 text-gray-800 hover:bg-gray-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                  viewBox="0 0 256 256">
+                  <path
+                    d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z" />
+                </svg>
+                <span class="text-sm font-medium">Skills & Categories</span>
+              </a>
+            </nav>
           </div>
         </div>
-      </div>
+      </aside>
+
+      <!-- Main -->
+
+      <main class="layout-content-container flex max-w-[1100px] flex-1 flex-col">
+        <h1 class="text-3xl font-bold mb-2">Reports</h1>
+
+        <!-- Search -->
+        <div class="px-4 py-3">
+          <label class="flex flex-col min-w-40 h-12 w-full">
+            <div class="flex w-full items-stretch rounded-xl h-full">
+              <div class="text-[#647787] flex bg-[#f0f2f4] items-center justify-center pl-4 rounded-l-xl">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                  viewBox="0 0 256 256">
+                  <path
+                    d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z" />
+                </svg>
+              </div>
+              <input id="searchInput" placeholder="Search by keyword or user ID"
+                class="form-input flex w-full min-w-0 flex-1 overflow-hidden rounded-xl text-[#111517] border-0 bg-[#f0f2f4] h-full placeholder:text-[#647787] px-4 rounded-l-none" />
+            </div>
+          </label>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex gap-3 p-3 flex-wrap pr-4">
+          <button type="button"
+            class="filter-btn h-8 shrink-0 rounded-xl bg-[#f0f2f4] px-4 text-sm font-medium text-[#111517]"
+            data-status="All">All</button>
+          <button type="button"
+            class="filter-btn h-8 shrink-0 rounded-xl bg-[#f0f2f4] px-4 text-sm font-medium text-[#111517]"
+            data-status="Pending Review">Pending Review</button>
+          <button type="button"
+            class="filter-btn h-8 shrink-0 rounded-xl bg-[#f0f2f4] px-4 text-sm font-medium text-[#111517]"
+            data-status="In Progress">In Progress</button>
+          <button type="button"
+            class="filter-btn h-8 shrink-0 rounded-xl bg-[#f0f2f4] px-4 text-sm font-medium text-[#111517]"
+            data-status="Resolved">Resolved</button>
+          <button type="button"
+            class="filter-btn h-8 shrink-0 rounded-xl bg-[#f0f2f4] px-4 text-sm font-medium text-[#111517]"
+            data-status="Closed">Closed</button>
+          <button type="button"
+            class="filter-btn h-8 shrink-0 rounded-xl bg-[#f0f2f4] px-4 text-sm font-medium text-[#111517]"
+            data-status="Rejected">Rejected</button>
+        </div>
+
+        <!-- Table -->
+        <h2 class="text-[#111517] text-[22px] font-bold tracking-[-0.015em] px-4 pb-3 pt-5">Reviewing</h2>
+        <div class="px-4 py-3 @container">
+          <div class="overflow-x-auto rounded-xl border border-[#dce1e5] bg-white">
+            <table class="min-w-full">
+              <thead>
+                <tr class="bg-white">
+                  <th class="table-col-120 px-4 py-3 text-left text-[#111517] w-[400px] text-sm font-medium">Report ID
+                  </th>
+                  <th class="table-col-240 px-4 py-3 text-left text-[#111517] w-[400px] text-sm font-medium">User ID
+                  </th>
+                  <th class="table-col-360 px-4 py-3 text-left text-[#111517] w-60 text-sm font-medium">Report
+                    Category</th>
+                  <th class="table-col-480 px-4 py-3 text-left text-[#111517] w-[400px] text-sm font-medium">Reported
+                    Date</th>
+                  <th class="table-col-600 px-4 py-3 text-left text-[#111517] w-60 text-sm font-medium">Status</th>
+                  <th class="table-col-720 px-4 py-3 text-left text-[#647787] w-60 text-sm font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reportsBody"></tbody>
+            </table>
+          </div>
+
+          <!-- container queries -->
+          <style>
+            @container (max-width:120px) {
+              .table-col-120 {
+                display: none;
+              }
+            }
+
+            @container (max-width:240px) {
+              .table-col-240 {
+                display: none;
+              }
+            }
+
+            @container (max-width:360px) {
+              .table-col-360 {
+                display: none;
+              }
+            }
+
+            @container (max-width:480px) {
+              .table-col-480 {
+                display: none;
+              }
+            }
+
+            @container (max-width:600px) {
+              .table-col-600 {
+                display: none;
+              }
+            }
+
+            @container (max-width:720px) {
+              .table-col-720 {
+                display: none;
+              }
+            }
+          </style>
+        </div>
+
+        <!-- Pagination (static placeholder) -->
+
+      </main>
     </div>
-    <script>
-      document.addEventListener("DOMContentLoaded", async () => {
-        try {
-          const res = await fetch("/api/reports");
-          if (!res.ok) throw new Error("Failed to fetch reports");
+  </div>
+  </div>
 
-          const reports = await res.json();
-          renderReports(reports);
-
-          // Add filter functionality
-          document.querySelectorAll(".filter-btn").forEach((btn) => {
-            btn.addEventListener("click", async (e) => {
-              const status = e.target.textContent.trim();
-              const url =
-                status === "All"
-                  ? "/api/reports"
-                  : `/api/reports?status=${encodeURIComponent(status)}`;
-
-              const res = await fetch(url);
-              const filteredReports = await res.json();
-              renderReports(filteredReports);
-            });
-          });
-        } catch (error) {
-          console.error("Error:", error);
+  <script>
+    // Active nav highlighting (resilient)
+    (function highlightActive() {
+      const path = window.location.pathname;
+      document.querySelectorAll("a[href]").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (href && path.endsWith(href)) {
+          link.classList.add("bg-active", "text-blue-600");
         }
       });
+    })();
+
+    // Reports page logic
+    (function reportsPage() {
+      const tbody = document.getElementById("reportsBody");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const searchInput = document.getElementById("searchInput");
+      let allReports = [];
+
+      function showLoading() {
+        tbody.innerHTML = `
+          <tr><td colspan="6" class="px-4 py-6 text-center text-[#647787]">Loading reports…</td></tr>
+        `;
+      }
+
+      function showEmpty() {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="px-4 py-10 text-center">
+              <div class="text-4xl mb-2">🧰</div>
+              <p class="text-[#111517] font-semibold">No reports found</p>
+              <p class="text-[#647787] text-sm">Try a different filter or search.</p>
+            </td>
+          </tr>
+        `;
+      }
+
+      function addCell(tr, html, extra = "") {
+        const td = document.createElement("td");
+        td.className = `h-[72px] px-4 py-2 text-sm leading-normal ${extra}`;
+        td.innerHTML = html;
+        tr.appendChild(td);
+      }
+
+      function addTextCell(tr, text, extra = "") {
+        const td = document.createElement("td");
+        td.className = `h-[72px] px-4 py-2 text-sm leading-normal ${extra}`;
+        td.textContent = text ?? "";
+        tr.appendChild(td);
+      }
 
       function renderReports(reports) {
-        const tbody = document.querySelector("tbody");
         tbody.innerHTML = "";
+        if (!reports || reports.length === 0) {
+          showEmpty();
+          return;
+        }
 
-        reports.forEach((report) => {
-          const row = document.createElement("tr");
-          row.className = "border-t border-t-[#dce1e5]";
-          row.innerHTML = `
-        <td class="h-[72px] px-4 py-2 w-[400px] text-[#111517] text-sm font-normal leading-normal">
-          ${report._id}
-        </td>
-        <td class="h-[72px] px-4 py-2 w-[400px] text-[#647787] text-sm font-normal leading-normal">
-          ${report.userId}
-        </td>
-        <td class="h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
-          <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4 bg-[#f0f2f4] text-[#111517] text-sm font-medium leading-normal w-full">
-            <span class="truncate">${report.category}</span>
-          </button>
-        </td>
-        <td class="h-[72px] px-4 py-2 w-[400px] text-[#647787] text-sm font-normal leading-normal">
-          ${new Date(report.reportedDate).toLocaleDateString()}
-        </td>
-        <td class="h-[72px] px-4 py-2 w-60 text-sm font-normal leading-normal">
-          <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4 bg-[#f0f2f4] text-[#111517] text-sm font-medium leading-normal w-full">
-            <span class="truncate">${report.status}</span>
-          </button>
-        </td>
-        <td class="h-[72px] px-4 py-2 w-60 text-[#647787] text-sm font-bold leading-normal tracking-[0.015em]">
-          <button onclick="viewReport('${
-            report._id
-          }')" class="text-blue-600 hover:underline">
-            View
-          </button>
-        </td>`;
-          tbody.appendChild(row);
+        reports.forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.className = "border-t border-t-[#dce1e5]";
+
+          addTextCell(tr, r._id, "w-[400px] text-[#111517]");
+          addTextCell(tr, r.userId, "w-[400px] text-[#647787]");
+
+          addCell(tr, `
+            <button class="flex min-w-[84px] max-w-[480px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4 bg-[#f0f2f4] text-[#111517] text-sm font-medium">
+              <span class="truncate">${r.category ?? ""}</span>
+            </button>
+          `, "w-60");
+
+          addTextCell(tr, new Date(r.reportedDate).toLocaleDateString(), "w-[400px] text-[#647787]");
+
+          addCell(tr, `
+            <button class="flex min-w-[84px] max-w-[480px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4 bg-[#f0f2f4] text-[#111517] text-sm font-medium">
+              <span class="truncate">${r.status ?? ""}</span>
+            </button>
+          `, "w-60");
+
+          addCell(tr, `
+            <button class="text-blue-600 font-bold hover:underline" onclick="viewReport('${r._id}')">View</button>
+          `, "w-60 text-[#647787] font-bold tracking-[0.015em]");
+
+          tbody.appendChild(tr);
         });
       }
 
-      function viewReport(reportId) {
-        window.location.href = `/reportDetail.html?id=${reportId}`;
+      async function fetchReports(url = "/api/reports") {
+        try {
+          showLoading();
+          const res = await fetch(url);
+          if (!res.ok) throw new Error("Failed to fetch reports");
+          const data = await res.json();
+          return data;
+        } catch (e) {
+          tbody.innerHTML = `
+            <tr><td colspan="6" class="px-4 py-6 text-center text-red-600">Error loading reports.</td></tr>
+          `;
+          console.error(e);
+          return [];
+        }
       }
-    </script>
-  </body>
+
+      // Filter buttons
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          const status = e.currentTarget.dataset.status;
+          const url = status === "All" ? "/api/reports" : `/api/reports?status=${encodeURIComponent(status)}`;
+          allReports = await fetchReports(url);
+          applySearch(); // re-apply search term on new data
+        });
+      });
+
+      // Search
+      function applySearch() {
+        const q = (searchInput.value || "").toLowerCase().trim();
+        if (!q) return renderReports(allReports);
+
+        const filtered = allReports.filter((r) =>
+          String(r._id).toLowerCase().includes(q) ||
+          String(r.userId).toLowerCase().includes(q) ||
+          String(r.category).toLowerCase().includes(q) ||
+          String(r.status).toLowerCase().includes(q)
+        );
+        renderReports(filtered);
+      }
+      if (searchInput) searchInput.addEventListener("input", applySearch);
+
+      // Init
+      (async function init() {
+        allReports = await fetchReports();
+        renderReports(allReports);
+      })();
+    })();
+
+    // global for the Action link
+    function viewReport(reportId) {
+      window.location.href = `/reportDetail.html?id=${reportId}`;
+    }
+  </script>
+</body>
+
 </html>

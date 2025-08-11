@@ -1,192 +1,251 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Galileo Design</title>
-    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Fonts and Tailwind -->
-    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
-    <link
-      rel="stylesheet"
-      as="style"
-      onload="this.rel='stylesheet'"
-      href="https://fonts.googleapis.com/css2?display=swap&family=Noto+Sans:wght@400;500;700;900&family=Work+Sans:wght@400;500;700;900"
-    />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<head>
+  <meta charset="UTF-8" />
+  <title>Report Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- SweetAlert and Custom JS -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="../js/chat-dot.js"></script>
-    <script src="../js/notifications-common.js"></script>
-  </head>
+  <!-- Fonts + Tailwind -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" as="style" onload="this.rel='stylesheet'"
+    href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-  <body
-    class="bg-[#fcfaf8] font-sans"
-    style="font-family: 'Work Sans', 'Noto Sans', sans-serif"
-  >
-    <div class="min-h-screen flex flex-col">
-      <!-- Content -->
-      <main class="p-6 max-w-4xl mx-auto">
-        <h1 class="text-2xl font-bold mb-6">Report Details</h1>
+  <!-- SweetAlert (for feedback) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-        <div class="bg-white rounded-lg shadow p-6">
-          <div class="grid grid-cols-2 gap-4 mb-6">
-            <div>
-              <p class="text-sm text-gray-500">Report ID</p>
-              <p id="report-id" class="font-medium"></p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-500">Status</p>
-              <p id="report-status" class="font-medium"></p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-500">Reported By</p>
-              <p id="report-user" class="font-medium"></p>
-            </div>
-            <div>
-              <p class="text-sm text-gray-500">Date Reported</p>
-              <p id="report-date" class="font-medium"></p>
-            </div>
+  <style>
+    body {
+      font-family: "Work Sans", "Noto Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    .badge {
+      @apply inline-block px-3 py-1 text-sm font-semibold rounded-full;
+    }
+  </style>
+</head>
+
+<body class="bg-[#fcfaf8]">
+  <div class="min-h-screen flex flex-col">
+    <!-- Page -->
+    <main class="w-full max-w-4xl mx-auto p-6">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-extrabold tracking-tight text-gray-900">Report Details</h1>
+
+        <!-- Optional back button -->
+        <a href="/reportAdmin.html"
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50">
+          ← Back to Reports
+        </a>
+      </div>
+
+      <!-- Card -->
+      <section class="bg-white rounded-xl shadow-lg p-8">
+        <!-- Meta -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 border-b pb-6 mb-6">
+          <div>
+            <p class="text-sm text-gray-500">Report ID</p>
+            <p id="report-id" class="font-medium break-all">—</p>
           </div>
 
-          <div class="mb-6">
-            <p class="text-sm text-gray-500">Category</p>
-            <p id="report-category" class="font-medium text-lg"></p>
+          <div>
+            <p class="text-sm text-gray-500">Status</p>
+            <!-- Filled dynamically as a colored badge -->
+            <span id="report-status" class="badge bg-gray-100 text-gray-800">—</span>
           </div>
 
-          <div class="mb-6">
-            <p class="text-sm text-gray-500">Subject</p>
-            <p id="report-subject" class="font-medium text-lg"></p>
+          <div>
+            <p class="text-sm text-gray-500">Reported By</p>
+            <p id="report-user" class="font-medium break-all">—</p>
           </div>
 
-          <div class="mb-6">
-            <p class="text-sm text-gray-500">Description</p>
-            <div
-              id="report-message"
-              class="mt-2 p-4 bg-gray-50 rounded-lg"
-            ></div>
-          </div>
-
-          <div class="mb-6" id="admin-section">
-            <label class="block text-sm font-medium text-gray-700 mb-2"
-              >Admin Notes</label
-            >
-            <textarea
-              id="admin-notes"
-              rows="3"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md"
-            ></textarea>
-
-            <div class="mt-4 flex gap-2">
-              <select
-                id="status-select"
-                class="px-3 py-2 border border-gray-300 rounded-md"
-              >
-                <option value="Pending Review">Pending Review</option>
-                <option value="Under Review">Under Review</option>
-                <option value="Resolved">Resolved</option>
-                <option value="Closed">Closed</option>
-                <option value="Rejected">Rejected</option>
-              </select>
-              <button
-                onclick="updateReport()"
-                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
-              >
-                Update
-              </button>
-            </div>
+          <div>
+            <p class="text-sm text-gray-500">Date Reported</p>
+            <p id="report-date" class="font-medium">—</p>
           </div>
         </div>
-      </main>
-    </div>
 
-    <!-- JS -->
-    <script>
-      async function loadReport() {
-        const reportId = new URLSearchParams(window.location.search).get("id");
-        if (!reportId) return (window.location.href = "/reportAdmin.html");
+        <!-- Category -->
+        <div class="mb-6">
+          <p class="text-sm text-gray-500 mb-1">Category</p>
+          <p id="report-category" class="text-lg font-semibold text-gray-900">—</p>
+        </div>
 
-        try {
-          const res = await fetch(`/api/reports/${reportId}`, {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
-          });
+        <!-- Subject -->
+        <div class="mb-6">
+          <p class="text-sm text-gray-500 mb-1">Subject</p>
+          <p id="report-subject" class="text-lg font-semibold text-gray-900">—</p>
+        </div>
 
-          if (!res.ok) throw new Error("Failed to fetch report");
+        <!-- Description -->
+        <div class="mb-8">
+          <p class="text-sm text-gray-500 mb-1">Description</p>
+          <div id="report-message"
+            class="mt-2 p-4 bg-gray-50 border border-gray-200 rounded-lg text-gray-800 leading-relaxed whitespace-pre-wrap">
+            —
+          </div>
+        </div>
 
-          const report = await res.json();
+        <!-- Admin controls (hidden for non-admins) -->
+        <div id="admin-section" class="bg-gray-50 p-5 rounded-lg border border-gray-200">
+          <label for="admin-notes" class="block text-sm font-medium text-gray-700 mb-2">Admin Notes</label>
+          <textarea id="admin-notes" rows="3"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+            placeholder="Add or update internal notes for this report…"></textarea>
 
-          document.getElementById("report-id").textContent =
-            report._id || report.id;
-          document.getElementById("report-status").textContent =
-            report.status || "Pending Review";
-          document.getElementById("report-user").textContent = report.userId;
-          document.getElementById("report-date").textContent = new Date(
-            report.reportedDate
-          ).toLocaleString();
-          document.getElementById("report-category").textContent =
-            report.category;
-          document.getElementById("report-subject").textContent =
-            report.subject;
-          document.getElementById("report-message").textContent =
-            report.message;
-          document.getElementById("admin-notes").value =
-            report.adminNotes || "";
-          document.getElementById("status-select").value = report.status;
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <label for="status-select" class="text-sm text-gray-600">Set status:</label>
+            <select id="status-select"
+              class="px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+              <option value="Pending Review">Pending Review</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
 
-          const userRole = localStorage.getItem("userRole");
-          if (userRole !== "admin") {
-            document.getElementById("admin-section").style.display = "none";
-          }
-        } catch (error) {
-          console.error("Error:", error);
-          alert("Failed to load report details");
-        }
+            <button onclick="updateReport()"
+              class="ml-auto px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+              Update
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* ============================
+     * Helpers
+     * ============================ */
+
+    // Map status -> badge classes
+    function statusClasses(status) {
+      switch (status) {
+        case "Pending Review": return "badge bg-yellow-100 text-yellow-800";
+        case "Under Review": return "badge bg-blue-100 text-blue-800";
+        case "Resolved": return "badge bg-green-100 text-green-800";
+        case "Closed": return "badge bg-gray-200 text-gray-700";
+        case "Rejected": return "badge bg-red-100 text-red-800";
+        default: return "badge bg-gray-100 text-gray-800";
+      }
+    }
+
+    function setStatusBadge(statusText) {
+      const el = document.getElementById("report-status");
+      el.textContent = statusText || "—";
+      el.className = statusClasses(statusText);
+    }
+
+    // Defensive text setter (avoids "undefined" flickers)
+    function setText(id, value, fallback = "—") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = (value ?? "").toString().trim() || fallback;
+    }
+
+    // Get report id from query params
+    function getReportId() {
+      return new URLSearchParams(window.location.search).get("id");
+    }
+
+    /* ============================
+     * Load report
+     * ============================ */
+    async function loadReport() {
+      const reportId = getReportId();
+      if (!reportId) {
+        // No id -> go back to list
+        window.location.href = "/reportAdmin.html";
+        return;
       }
 
-      async function updateReport() {
-        const reportId = new URLSearchParams(window.location.search).get("id");
-        const notes = document.getElementById("admin-notes").value;
-        const status = document.getElementById("status-select").value;
+      try {
+        const res = await fetch(`/api/reports/${reportId}`, {
+          headers: {
+            // If you don’t use auth, you can remove the line below
+            Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+          },
+        });
 
-        try {
-          const res = await fetch(`/api/reports/${reportId}`, {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
-            body: JSON.stringify({ status, adminNotes: notes }),
-          });
+        if (!res.ok) throw new Error(`Failed to fetch report (${res.status})`);
+        const report = await res.json();
 
-          if (!res.ok) throw new Error("Failed to update report");
+        // Fill fields
+        setText("report-id", report._id || report.id);
+        setStatusBadge(report.status || "Pending Review");
+        setText("report-user", report.userId);
+        setText("report-date", report.reportedDate ? new Date(report.reportedDate).toLocaleString() : "—");
+        setText("report-category", report.category);
+        setText("report-subject", report.subject);
+        setText("report-message", report.message);
 
-          const updatedReport = await res.json();
-          document.getElementById("report-status").textContent =
-            updatedReport.status;
+        // Admin fields
+        const notes = report.adminNotes || "";
+        document.getElementById("admin-notes").value = notes;
+        document.getElementById("status-select").value = report.status || "Pending Review";
 
-          Swal.fire({
-            icon: "success",
-            title: "Report Updated",
-            text: "The report status has been updated successfully.",
-            confirmButtonText: "OK",
-          }).then(() => {
-            window.location.href = "/reportAdmin.html";
-          });
-        } catch (error) {
-          console.error("Error:", error);
-          Swal.fire({
-            icon: "error",
-            title: "Update Failed",
-            text: "Failed to update the report. Please try again.",
-          });
+        // Permission check (hide admin section if not admin)
+        const role = (localStorage.getItem("userRole") || "").toLowerCase();
+        if (role !== "admin") {
+          document.getElementById("admin-section").classList.add("hidden");
         }
+      } catch (err) {
+        console.error(err);
+        Swal.fire({
+          icon: "error",
+          title: "Couldn’t load the report",
+          text: "Please refresh the page or try again later."
+        }).then(() => {
+          window.location.href = "/reportAdmin.html";
+        });
       }
+    }
 
-      document.addEventListener("DOMContentLoaded", loadReport);
-    </script>
-  </body>
+    /* ============================
+     * Update report
+     * ============================ */
+    async function updateReport() {
+      const reportId = getReportId();
+      const adminNotes = document.getElementById("admin-notes").value.trim();
+      const status = document.getElementById("status-select").value;
+
+      try {
+        const res = await fetch(`/api/reports/${reportId}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+          },
+          body: JSON.stringify({ status, adminNotes }),
+        });
+
+        if (!res.ok) throw new Error(`Failed to update report (${res.status})`);
+        const updated = await res.json();
+
+        // Reflect updated values without reload
+        setStatusBadge(updated.status);
+        document.getElementById("admin-notes").value = updated.adminNotes || "";
+
+        Swal.fire({
+          icon: "success",
+          title: "Report Updated",
+          text: "Status and notes were saved successfully.",
+          confirmButtonText: "OK",
+        });
+      } catch (err) {
+        console.error(err);
+        Swal.fire({
+          icon: "error",
+          title: "Update failed",
+          text: "Couldn’t save your changes. Please try again."
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadReport);
+  </script>
+</body>
+
 </html>

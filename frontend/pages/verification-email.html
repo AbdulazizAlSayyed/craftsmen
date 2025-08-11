@@ -117,7 +117,7 @@
       }
 
       try {
-        const res = await fetch("http://localhost:5001/api/auth/verify-email", {
+        const res = await fetch("http://localhost:5002/api/auth/verify-email", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, code }),
@@ -198,7 +198,7 @@
       }, 1000);
 
       try {
-        const res = await fetch("http://localhost:5001/api/auth/resend-verification", {
+        const res = await fetch("http://localhost:5002/api/auth/resend-verification", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email }),

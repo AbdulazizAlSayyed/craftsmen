@@ -191,7 +191,7 @@ router.post("/forgot-password", async (req, res) => {
     user.resetPasswordExpires = resetTokenExpires;
     await user.save();
 
-    const resetLink = `http://localhost:5001/Reset-your-password.html?token=${resetToken}&email=${email}`;
+    const resetLink = `http://localhost:5002/Reset-your-password.html?token=${resetToken}&email=${email}`;
 
     await transporter.sendMail({
       from: `"Craftsmen App" <${process.env.EMAIL_USER}>`,

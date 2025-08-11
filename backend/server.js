@@ -28,7 +28,7 @@ const http = require("http");
 const { logError, logInfo } = require("./logger");
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 5002;
 
 app.use(cors());
 app.use(express.json());
@@ -117,7 +117,7 @@ async function checkContent(text) {
 
   try {
     const response = await axios.post(
-      "http://localhost:5001/api/check-content",
+      "http://localhost:5002/api/check-content",
       {
         text: text.substring(0, 1000), // Limit length to prevent abuse
       },

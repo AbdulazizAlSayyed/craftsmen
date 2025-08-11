@@ -5,268 +5,426 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard</title>
+
+  <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="../js/chat-dot.js"></script>
   <script src="../js/notifications-common.js"></script>
+
   <style>
+    /* keep your active nav */
     .bg-active {
       background-color: #f0f2f4;
       font-weight: 600;
       border-left: 4px solid #2563eb;
-      /* blue-600 */
+    }
+
+    /* subtle card hover lift */
+    .card {
+      @apply bg-white rounded-2xl border border-gray-200 shadow-lg transition-all duration-300;
+    }
+
+    .card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .06);
+    }
+
+    .kpi-label {
+      @apply text-gray-500 text-sm font-medium;
+    }
+
+    .kpi-value {
+      @apply text-4xl font-extrabold text-gray-800;
+    }
+
+    .section-title {
+      @apply text-2xl font-bold text-gray-800 mb-4 pb-2 border-b border-gray-100;
+    }
+
+    /* pretty progress bar */
+    .bar-wrap {
+      @apply w-full h-3 bg-gray-100 rounded-full overflow-hidden shadow-inner;
+    }
+
+    .bar-fill {
+      @apply h-3 rounded-full transition-all duration-500 bg-gradient-to-r from-blue-500 to-blue-700;
+    }
+
+    /* pills / small badges */
+    .pill {
+      @apply text-xs font-semibold px-2 py-1 rounded-full;
+    }
+
+    .icon-24 {
+      width: 22px;
+      height: 22px;
+    }
+
+    #admin-nav a.bg-active svg {
+      stroke-width: 2.2;
     }
   </style>
 </head>
 
-<body class="bg-white font-sans">
-  <div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden"
-    style="font-family: Inter, 'Noto Sans', sans-serif">
-    <div class="layout-container flex h-full grow flex-col">
-      <div class="gap-1 px-6 flex flex-1 justify-center py-5">
-        <div class="layout-content-container flex flex-col w-80">
-          <div class="flex h-full min-h-[700px] flex-col justify-between bg-white p-4">
-            <div class="flex flex-col gap-4">
-              <div class="flex gap-3">
-                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
-                  style="background-image: url('https://cdn.usegalileo.ai/sdxl10/8df52227-0586-455a-ba76-fef9fda944ea.png');">
+
+<body class="bg-white">
+  <div class="relative flex min-h-screen flex-col">
+    <div class="gap-1 px-6 flex flex-1 justify-center py-5">
+      <!-- Sidebar -->
+      <aside class="flex w-80 flex-col">
+        <div class="flex h-full min-h-[700px] flex-col justify-between bg-white p-4">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <div class="size-4">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+                    fill="currentColor"></path>
+                </svg>
+              </div>
+              <h1 class="text-base font-medium text-gray-800">Craftsmen Network</h1>
+            </div>
+            <nav id="admin-nav" class="flex flex-col gap-2">
+
+              <a href="/dashboardAdmin.html"
+                class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group">
+                <div class="text-gray-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                    viewBox="0 0 256 256">
+                    <path
+                      d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z" />
+                  </svg>
                 </div>
-                <h1 class="text-gray-800 text-base font-medium leading-normal">
-                  Craftsmen Network
-                </h1>
-              </div>
-              <div class="flex flex-col gap-2">
-                <a href="/dashboardAdmin.html"
-                  class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group">
-                  <div class="text-gray-800">
-                    <!-- Dashboard icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor"
-                      viewBox="0 0 256 256">
-                      <path
-                        d="M218.83,103.77l-80-75.48a1.14,1.14,0,0,1-.11-.11,16,16,0,0,0-21.53,0l-.11.11L37.17,103.77A16,16,0,0,0,32,115.55V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V160h32v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V115.55A16,16,0,0,0,218.83,103.77ZM208,208H160V160a16,16,0,0,0-16-16H112a16,16,0,0,0-16,16v48H48V115.55l.11-.1L128,40l79.9,75.43.11.1Z">
-                      </path>
-                    </svg>
-                  </div>
+                <p class="text-sm font-medium text-gray-800">Dashboard</p>
+              </a>
+              <a href="/ManageUser.html"
+                class="flex items-center gap-3 rounded-xl px-3 py-2 text-gray-800 hover:bg-gray-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                  viewBox="0 0 256 256">
+                  <path
+                    d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z" />
+                </svg>
+                <span class="text-sm font-medium">Manage Users</span>
+              </a>
+              <a href="/reportAdmin.html"
+                class="flex items-center gap-3 rounded-xl px-3 py-2 text-gray-800 hover:bg-gray-100">
+                <!-- outline flag icon here -->
+                <svg class="icon-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V4s-1 1-4 1-5-2-8-2-4 1-4 1v18" />
+                </svg>
+                <span class="text-sm font-medium">Reports</span>
+              </a>
+              <a href="/skilladmin.html"
+                class="flex items-center gap-3 rounded-xl px-3 py-2 text-gray-800 hover:bg-gray-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                  viewBox="0 0 256 256">
+                  <path
+                    d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z" />
+                </svg>
+                <span class="text-sm font-medium">Skills & Categories</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </aside>
 
-                  <p class="text-sm font-medium text-gray-800">Dashboard</p>
-                </a>
-<!-- 
-                <a href="/ContentModeration.html"
-                  class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group">
-                  <div class="text-gray-800">
-                    
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24px" height="24px"
-                      viewBox="0 0 256 256">
-                      <path
-                        d="M231.3,24.69a8,8,0,0,0-11.31,0l-64,64L146.34,82.34l9.36-9.37a8,8,0,0,0-11.32-11.31l-9.36,9.36L64,17.37A8,8,0,0,0,52.69,28.69L126.63,102.6l-93.6,93.6a8,8,0,0,0,11.31,11.31l93.6-93.6L227.31,40A8,8,0,0,0,231.3,24.69Z" />
-                    </svg>
-                  </div>
-                  <p class="text-sm font-medium text-gray-800">Content Moderation</p>
+      <!-- Main -->
 
-                </a>
-              -->
+      <main class="layout-content-container flex max-w-[1100px] flex-1 flex-col">
+        <h1 class="text-3xl font-bold mb-2">Dashboard</h1>
 
-                <a href="/ManageUser.html"
-                  class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group">
-                  <div class="text-gray-800">
-                    <!-- User icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24px" height="24px"
-                      viewBox="0 0 256 256">
-                      <path
-                        d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z">
-                      </path>
-                    </svg>
-                  </div>
-                  <p class="text-sm font-medium text-gray-800"> Manage Users</p>
+        <!-- KPIs -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="card p-6">
+            <p class="kpi-label">Total Users</p>
+            <div class="flex items-end justify-between mt-2">
+              <p class="kpi-value" id="totalUsers">0</p>
+            </div>
+          </div>
 
-                </a>
+          <div class="card p-6">
+            <p class="kpi-label">New Signups (Last 7 Days)</p>
+            <div class="flex items-end justify-between mt-2">
+              <p class="kpi-value" id="newSignups">0</p>
+            </div>
+          </div>
 
-                <a href="/reportAdmin.html"
-                  class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group">
-                  <div class="text-gray-800">
-                    <!-- Report icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24px" height="24px"
-                      viewBox="0 0 256 256">
-                      <path
-                        d="M224,48V168a8,8,0,0,1-2.76,6c-15.28,13.23-29.89,18-43.82,18-18.91,0-36.57-8.74-53-16.85C97.87,162,74.79,150.61,48,171.77V216a8,8,0,0,1-16,0V48a8,8,0,0,1,2.77-6h0c36-31.18,68.31-15.21,96.79-1.12C159,54.46,182.79,66.2,210.76,42A8,8,0,0,1,224,48Z">
-                      </path>
-                    </svg>
-                  </div>
+          <div class="card p-6">
+            <p class="kpi-label">Jobs Posted (This Month)</p>
+            <div class="flex items-end justify-between mt-2">
+              <p class="kpi-value" id="jobsPosted">0</p>
+            </div>
+          </div>
 
-                  <p class="text-sm font-medium text-gray-800">Reports</p>
-                </a>
-
-                <a href="/skilladmin.html"
-                  class="transition-colors duration-200 ease-in-out flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 group">
-                  <div class="text-gray-800">
-                    <!-- Settings icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor"
-                      viewBox="0 0 256 256">
-                      <path
-                        d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z">
-                      </path>
-                    </svg>
-                  </div>
-
-                  <p class="text-sm font-medium text-gray-800">Skills & Categories</p>
-
-                </a>
-              </div>
+          <div class="card p-6">
+            <p class="kpi-label">Revenue Generated</p>
+            <div class="flex items-end justify-between mt-2">
+              <p class="kpi-value" id="revenueGenerated">0</p>
             </div>
           </div>
         </div>
 
-        <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
-          <h1 class="text-4xl font-bold text-gray-800 mb-6">Dashboard</h1>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-gray-100 shadow-md hover:shadow-lg transition-all p-6 rounded-xl border border-gray-200">
-              <p class="text-gray-600 text-sm font-medium">Total Users</p>
-              <div class="flex items-end justify-between">
-                <p class="text-3xl font-mono font-semibold text-gray-800" id="totalUsers">0</p>
-              </div>
+        <!-- User Activity -->
+        <section class="mt-10 mb-4">
+          <h2 class="section-title">User Activity</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="card p-6">
+              <p class="kpi-label mb-2">Active Users (Last 30 Days)</p>
+              <p id="activeUsers" class="text-3xl font-bold text-gray-900">0</p>
             </div>
 
-            <div class="bg-gray-100 shadow-md hover:shadow-lg transition-all p-6 rounded-xl border border-gray-200">
-              <p class="text-gray-600 text-sm font-medium">New Signups (Last 7 Days)</p>
-              <div class="flex items-end justify-between">
-                <p class="text-3xl font-mono font-semibold text-gray-800" id="newSignups">0</p>
-              </div>
-            </div>
-            <div class="bg-gray-100 shadow-md hover:shadow-lg transition-all p-6 rounded-xl border border-gray-200">
-              <p class="text-gray-600 text-sm font-medium">Jobs Posted (This Month)</p>
-              <div class="flex items-end justify-between">
-                <p class="text-3xl font-mono font-semibold text-gray-800" id="jobsPosted">0</p>
-              </div>
-            </div>
-            <div class="bg-gray-100 shadow-md hover:shadow-lg transition-all p-6 rounded-xl border border-gray-200">
-              <p class="text-gray-600 text-sm font-medium">Revenue Generated</p>
-              <div class="flex items-end justify-between">
-                <p class="text-3xl font-mono font-semibold text-gray-800" id="revenueGenerated">0</p>
-              </div>
+            <div class="card p-6">
+              <p class="kpi-label mb-2">Clients vs. Craftsmen</p>
+              <p id="clientCraftsman" class="text-3xl font-bold text-gray-900">0 vs. 0</p>
             </div>
 
+            <div class="card p-6">
+              <p class="kpi-label mb-2">Users Posted Jobs vs. Got Hired</p>
+              <p id="postVsHire" class="text-3xl font-bold text-gray-900">0 vs. 0</p>
+            </div>
           </div>
+        </section>
+        <!-- Top Skills -->
+        <section class="mt-10">
+          <h2 class="section-title">Top Skills</h2>
+          <div id="skillsBars" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+        </section>
 
-          <section class="mt-8 mb-8">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-6">User Activity</h2>
+        <!-- Top Categories -->
+        <section class="mt-6">
+          <h2 class="section-title">Top Job Categories</h2>
+          <div id="jobCategoriesBars" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+        </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="bg-gray-100 shadow-md hover:shadow-lg transition-all p-6 rounded-xl border border-gray-200">
-                <p class="text-gray-600 text-sm font-medium mb-2">Active Users (Last 30 Days)</p>
-                <p id="activeUsers" class="text-3xl font-bold text-gray-900">0</p>
+
+        <!-- Reviews -->
+        <section class="mt-6">
+          <h2 class="section-title">User Reviews</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="card p-6">
+              <div class="flex items-center gap-4">
+                <p id="reviewScore" class="text-5xl font-extrabold text-yellow-500">0.0</p>
+                <div id="avgStars" class="flex items-center gap-1 text-yellow-500 text-xl"></div>
               </div>
+              <p id="reviewCount" class="text-sm text-gray-500 mt-1">0 reviews</p>
 
-              <div class="bg-gray-100 shadow-md hover:shadow-lg transition-all p-6 rounded-xl border border-gray-200">
-                <p class="text-gray-600 text-sm font-medium mb-2">Clients vs. Craftsmen</p>
-                <p id="clientCraftsman" class="text-3xl font-bold text-gray-900">0 vs. 0</p>
-              </div>
-
-              <div class="bg-gray-100 shadow-md hover:shadow-lg transition-all p-6 rounded-xl border border-gray-200">
-                <p class="text-gray-600 text-sm font-medium mb-2">Users Posted Jobs vs. Got Hired</p>
-                <p id="postVsHire" class="text-3xl font-bold text-gray-900">0 vs. 0</p>
-              </div>
+              <!-- distribution rows go here -->
+              <div id="reviewBars" class="mt-6 space-y-2"></div>
             </div>
-          </section>
+          </div>
+        </section>
 
 
-          <section class="mt-10">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-6">
-
-              Top Skills</h2>
-            <div id="skillsBars" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 mb-10"></div>
-          </section>
-
-          <section class="mt-10">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-6">
-
-              Top Job Categories</h2>
-            <div id="jobCategoriesBars" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 mb-10"></div>
-
-            <section class="mt-10">
-              <h2 class="text-2xl font-semibold text-gray-800 mb-6">
-
-                User Reviews</h2>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <p id="reviewScore" class="text-4xl font-extrabold text-gray-900">0.0</p>
-                  <p id="reviewCount" class="text-base text-gray-600">0 reviews</p>
-                  <div class="flex gap-2 mt-4">
-                    <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-                      <div class="review-bar h-2 bg-gray-800" style="width: 0%"></div>
-                    </div>
-                    <span class="text-sm text-gray-700">5</span>
-                  </div>
-                </div>
-              </div>
-            </section>
-        </div>
-      </div>
+      </main>
     </div>
   </div>
+  </div>
+
+  <!-- DATA JS (unchanged logic; nicer bar/card markup) -->
   <script>
-    async function loadDashboardData() {
-      try {
-        const res = await fetch("/api/dashboard");
-        const data = await res.json();
+    /* =========================
+     * Formatters (shared)
+     * ========================= */
+    const nf = new Intl.NumberFormat();
+    const cf = new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
 
-        document.getElementById("totalUsers").textContent = data.totalUsers;
-        document.getElementById("newSignups").textContent = data.newSignups;
-        document.getElementById("jobsPosted").textContent = data.jobsPosted;
-        document.getElementById("revenueGenerated").textContent = `$${data.revenue}`;
-        document.getElementById("activeUsers").textContent = data.activeUsers;
-        document.getElementById("clientCraftsman").textContent = `${data.clientCount} vs. ${data.craftsmanCount}`;
-        document.getElementById("postVsHire").textContent = `${data.usersPosted} vs. ${data.usersHired}`;
+    /* =========================
+     * Small helpers
+     * ========================= */
+    function setActiveNav() {
+      const path = location.pathname.toLowerCase(); // robust match
+      document.querySelectorAll('#admin-nav a').forEach(a => {
+        const href = (a.getAttribute('href') || '').toLowerCase();
+        if (path.endsWith(href)) {
+          a.classList.add('bg-active');
+          // turn inner icon & text blue
+          a.querySelectorAll('.text-gray-800').forEach(el => {
+            el.classList.remove('text-gray-800');
+            el.classList.add('text-blue-600');
+          });
+        }
+      });
+    }
+    document.addEventListener('DOMContentLoaded', setActiveNav);
 
+    function clampPct(p) {
+      const n = Number(p) || 0;
+      return Math.max(0, Math.min(100, n));
+    }
 
-        document.getElementById("reviewScore").textContent = data.reviewScore;
-        document.getElementById("reviewCount").textContent = `${data.reviewCount} reviews`;
+    function createBarRow(name, count, percentage) {
+      const row = document.createElement("div");
+      row.innerHTML = `
+      <div class="flex items-center justify-between mb-1">
+        <p class="text-sm font-semibold text-gray-800">${name ?? "—"}</p>
+        <span class="text-xs text-gray-500">(${nf.format(count ?? 0)})</span>
+      </div>
+      <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+        <div class="h-3 bg-gradient-to-r from-blue-500 to-blue-700" style="width:${clampPct(percentage)}%;"></div>
+      </div>
+    `;
+      return row;
+    }
 
-        const skillsContainer = document.getElementById("skillsBars");
-        skillsContainer.innerHTML = '';
-        data.popularSkills.forEach(skill => {
-          skillsContainer.innerHTML += `
-    <div class='flex items-center justify-between'>
-      <p class='text-sm font-bold text-gray-700'>${skill.name}</p>
-      <span class="text-xs text-gray-500 ml-2">(${skill.count})</span>
-    </div>
-    <div class='w-full h-3 bg-gray-200 rounded-full mb-2'>
-      <div class='h-3 bg-gray-700 rounded-full' style='width: ${skill.percentage}%'></div>
-    </div>`;
-        });
+    /* =========================
+     * Render functions (modular)
+     * ========================= */
+    function renderKPIs(data) {
+      const { totalUsers = 0, newSignups = 0, jobsPosted = 0, revenue = 0 } = data || {};
 
-        const jobContainer = document.getElementById("jobCategoriesBars");
-        jobContainer.innerHTML = '';
-        data.jobCategories.forEach(job => {
-          jobContainer.innerHTML += `
-    <div class='flex items-center justify-between'>
-      <p class='text-sm font-bold text-gray-700'>${job.name}</p>
-      <span class="text-xs text-gray-500 ml-2">(${job.count})</span>
-    </div>
-    <div class='w-full h-3 bg-gray-200 rounded-full mb-2'>
-      <div class='h-3 bg-gray-700 rounded-full' style='width: ${job.percentage}%'></div>
-    </div>`;
-        });
+      const elTotal = document.getElementById("totalUsers");
+      const elSign = document.getElementById("newSignups");
+      const elJobs = document.getElementById("jobsPosted");
+      const elRev = document.getElementById("revenueGenerated");
 
-        const reviewBars = document.querySelectorAll(".review-bar");
-        data.reviewDistribution.forEach((review, index) => {
-          if (reviewBars[index]) {
-            reviewBars[index].style.width = `${review.percentage}%`;
-          }
-        });
-      } catch (err) {
-        console.error("Failed to load dashboard data", err);
+      if (elTotal) elTotal.textContent = nf.format(totalUsers);
+      if (elSign) elSign.textContent = nf.format(newSignups);
+      if (elJobs) elJobs.textContent = nf.format(jobsPosted);
+      if (elRev) elRev.textContent = cf.format(revenue);
+    }
+
+    function renderActivity(data) {
+      const {
+        activeUsers = 0,
+        clientCount = 0,
+        craftsmanCount = 0,
+        usersPosted = 0,
+        usersHired = 0,
+      } = data || {};
+
+      const elActive = document.getElementById("activeUsers");
+      const elCC = document.getElementById("clientCraftsman");
+      const elPVH = document.getElementById("postVsHire");
+
+      if (elActive) elActive.textContent = nf.format(activeUsers);
+      if (elCC) elCC.textContent = `${nf.format(clientCount)} vs. ${nf.format(craftsmanCount)}`;
+      if (elPVH) elPVH.textContent = `${nf.format(usersPosted)} vs. ${nf.format(usersHired)}`;
+    }
+
+    function renderTopSkills(data) {
+      const container = document.getElementById("skillsBars");
+      if (!container) return;
+      container.innerHTML = "";
+
+      (data?.popularSkills ?? []).forEach((s) => {
+        container.appendChild(createBarRow(s?.name ?? "—", s?.count ?? 0, s?.percentage ?? 0));
+      });
+    }
+
+    function renderTopCategories(data) {
+      const container = document.getElementById("jobCategoriesBars");
+      if (!container) return;
+      container.innerHTML = "";
+
+      (data?.jobCategories ?? []).forEach((j) => {
+        container.appendChild(createBarRow(j?.name ?? "—", j?.count ?? 0, j?.percentage ?? 0));
+      });
+    }
+
+    function renderAvgStars(score) {
+      // score: 0..5 (can be decimal)
+      const wrap = document.getElementById("avgStars");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      const full = Math.floor(score);
+      const hasHalf = score - full >= 0.5;
+
+      for (let i = 1; i <= 5; i++) {
+        let ch = "☆"; // empty
+        if (i <= full) ch = "★";
+        else if (i === full + 1 && hasHalf) ch = "⯪"; // simple half-star glyph
+        const span = document.createElement("span");
+        span.textContent = ch;
+        span.className = ch === "☆" ? "text-gray-300" : "text-yellow-500";
+        wrap.appendChild(span);
       }
     }
 
-    window.onload = loadDashboardData;
-  </script>
-  <script>
-    const path = window.location.pathname;
-    document.querySelectorAll("a").forEach(link => {
-      if (link.getAttribute("href") === path) {
-        link.classList.add("bg-active", "text-blue-600");
+    function buildReviewBars(distribution = []) {
+      // Expect order: index 0 => 5★, 1 => 4★, ... 4 => 1★ (like your API earlier)
+      const container = document.getElementById("reviewBars");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const stars = [5, 4, 3, 2, 1];
+      stars.forEach((s, i) => {
+        const pct = Math.max(0, Math.min(100, Number(distribution?.[i]?.percentage ?? 0)));
+        const row = document.createElement("div");
+        row.innerHTML = `
+      <div class="flex items-center gap-3">
+        <span class="w-6 text-sm text-gray-600">${s}</span>
+        <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div class="h-2 bg-blue-600" style="width:${pct}%"></div>
+        </div>
+        <span class="w-10 text-xs text-gray-500 text-right">${pct}%</span>
+      </div>
+    `;
+        container.appendChild(row);
+      });
+    }
+
+
+    function renderReviews(data) {
+      const score = Number(data?.reviewScore ?? 0);
+      const count = Number(data?.reviewCount ?? 0);
+
+      const elScore = document.getElementById("reviewScore");
+      const elCount = document.getElementById("reviewCount");
+      if (elScore) elScore.textContent = score.toFixed(1);
+      if (elCount) elCount.textContent = `${nf.format(count)} reviews`;
+
+      renderAvgStars(score);
+      buildReviewBars(data?.reviewDistribution ?? []);
+    }
+
+    /* =========================
+     * Data loader
+     * ========================= */
+    async function loadDashboardData() {
+      try {
+        const res = await fetch("/api/dashboard");
+        if (!res.ok) throw new Error(`Bad response: ${res.status}`);
+        const data = await res.json();
+
+        renderKPIs(data);
+        renderActivity(data);
+        renderTopSkills(data);
+        renderTopCategories(data);
+        renderReviews(data);
+
+      } catch (err) {
+        console.error("Failed to load dashboard data", err);
+        if (window.Swal) {
+          Swal.fire({
+            icon: "error",
+            title: "Failed to load",
+            text: "Could not load dashboard data. Try again later.",
+          });
+        }
+
+        // graceful fallbacks
+        ["totalUsers", "newSignups", "jobsPosted", "revenueGenerated", "activeUsers", "clientCraftsman", "postVsHire"]
+          .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = "—"; });
+        const s = document.getElementById("skillsBars");
+        const j = document.getElementById("jobCategoriesBars");
+        if (s) s.innerHTML = "";
+        if (j) j.innerHTML = "";
+        buildReviewBars([]);
       }
+    }
+
+    /* =========================
+     * Init
+     * ========================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      setActiveNav();
+      loadDashboardData();
     });
   </script>
 
